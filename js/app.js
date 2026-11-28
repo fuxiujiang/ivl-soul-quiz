@@ -404,6 +404,16 @@
     x.fillStyle = 'rgba(244,237,224,.45)';
     x.font = '26px ' + CJK;
     x.fillText('测测你的灵魂最适合粉哪支IVL战队 · 25题', W / 2, 1372);
+
+    // 作者水印：压在内框右下角，透明度很低，不抢画面
+    x.save();
+    x.textAlign = 'right';
+    x.textBaseline = 'middle';
+    x.fillStyle = 'rgba(244,237,224,.26)';
+    x.font = '23px ' + CJK;
+    x.fillText('作者 失常king', W - 96, H - 96);
+    x.restore();
+
     return c.toDataURL('image/png');
   }
 
