@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="format-detection" content="telephone=no">
+  <title>测测你的灵魂最适合粉哪支IVL战队</title>
+  <meta name="description" content="25道题，3分钟，测测你的灵魂最适合粉哪支IVL战队。十支战队加一支隐藏战队，你能抽到谁？">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="decor" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+  <!-- 结果页的整页底色，按战队换色 -->
+  <div class="tint" id="theme-tint" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <!-- 首页 -->
+    <section class="screen is-active" id="screen-home">
+      <div class="home">
+        <p class="eyebrow">Identity V &middot; IVL 灵魂测试</p>
+        <h1 class="home-title">测测你的灵魂<br>最适合粉<em>哪支IVL战队</em></h1>
+        <p class="home-sub">25道题，3分钟，看看你的灵魂和哪支战队是一个模子刻出来的。</p>
+        <ul class="home-tags">
+          <li>10支战队</li>
+          <li>1支隐藏战队</li>
+          <li>结果直接截图</li>
+        </ul>
+        <button class="btn btn-primary btn-lg" id="btn-start" type="button">开始测试</button>
+        <p class="home-hint">听说有人能解锁隐藏战队，我不信</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <header class="quiz-top">
+        <button class="icon-btn" id="btn-prev" type="button" aria-label="上一题">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <span class="quiz-cat" id="q-cat">看比赛日常</span>
+        <span class="quiz-count"><b id="q-now">1</b> / 25</span>
+      </header>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="stage" id="stage"></div>
+      <p class="quiz-tip">选最像你的那个，别想太久</p>
+    </section>
+
+    <!-- 分析中 -->
+    <section class="screen" id="screen-loading">
+      <div class="loading">
+        <div class="loader" aria-hidden="true"></div>
+        <p class="loading-text" id="loading-text">正在翻你的灵魂底牌</p>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result">
+      <div class="result-card" id="result-card"></div>
+      <div class="result-details" id="result-details"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-restart" type="button">重新测试</button>
+        <button class="btn btn-ghost" id="btn-share" type="button">生成分享图</button>
+      </div>
+      <p class="result-tip">截图发抖音小红书朋友圈，看看姐妹们都是哪支战队</p>
+    </section>
+  </main>
+
+  <!-- 分享图弹层 -->
+  <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-label="分享图">
+    <div class="modal-body">
+      <img id="share-img" alt="测试结果分享图">
+      <p class="modal-tip">长按图片保存，或者直接截图</p>
+      <button class="btn btn-ghost" id="btn-close-modal" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
