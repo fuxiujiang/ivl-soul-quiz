@@ -9,11 +9,24 @@
   var TOTAL = QUESTIONS.length;
   var KEYS = ['A', 'B', 'C', 'D'];
   var LOADING_TEXTS = ['正在翻你的灵魂底牌', '正在和十支战队挨个比对', '快了快了，别催'];
-  var SCREENS = ['screen-home', 'screen-quiz', 'screen-loading', 'screen-result'];
+  var SCREENS = ['screen-home', 'screen-quiz', 'screen-loading', 'screen-result', 'screen-locked'];
   var CJK = '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif';
   var SERIF = 'Georgia,"Times New Roman",serif';
 
   var state = { idx: 0, dir: 1, answers: [], lock: false, result: null, timers: [] };
+
+  /* ---------- 一次性模式 ---------- */
+  // once.html 在 body 上标了 data-mode="once"：同一台设备只揭晓一次结果，之后只能答题
+  var ONCE = document.body.getAttribute('data-mode') === 'once';
+  var ONCE_KEY = 'ivl-soul-quiz-done-v1';
+
+  function hasDone() {
+    try { return localStorage.getItem(ONCE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markDone() {
+    // 无痕模式下 localStorage 可能写不进去，那就只能放弃限制，不影响正常流程
+    try { localStorage.setItem(ONCE_KEY, '1'); } catch (e) { /* 忽略 */ }
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -27,7 +40,10 @@
   function clearTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
 
   function showScreen(id) {
-    SCREENS.forEach(function (s) { $(s).classList.toggle('is-active', s === id); });
+    SCREENS.forEach(function (s) {
+      var el = $(s);
+      if (el) el.classList.toggle('is-active', s === id);
+    });
     if (id !== 'screen-result') clearTheme();
     window.scrollTo(0, 0);
   }
@@ -113,7 +129,9 @@
         $('loading-text').textContent = LOADING_TEXTS[step];
         later(tick, 600);
       } else {
-        showResult(result);
+        // 一次性模式里结果已经用掉了：答完照常走完动画，但不揭晓
+        if (ONCE && hasDone()) showLocked();
+        else showResult(result);
       }
     };
     later(tick, 600);
@@ -209,6 +227,12 @@
     el.appendChild(document.createTextNode(text.slice(at)));
   }
 
+  // 一次性模式专用：结果已用完，只给一句交代，不透露任何战队信息
+  function showLocked() {
+    state.result = null;
+    showScreen('screen-locked');
+  }
+
   function showResult(result) {
     state.result = result;
     var t = result.team;
@@ -243,6 +267,8 @@
     }).join('');
 
     showScreen('screen-result');
+    // 结果真正露面的这一刻才消耗掉这一次机会，避免用户没看完就被锁
+    if (ONCE) markDone();
     balanceLine(document.querySelector('#result-card .rc-line'), t.line);
   }
 
@@ -428,6 +454,9 @@
   /* ---------- 事件 ---------- */
   $('btn-start').addEventListener('click', start);
   $('btn-restart').addEventListener('click', start);
+  // 只有 once.html 才有这个按钮
+  var btnLockedAgain = $('btn-locked-again');
+  if (btnLockedAgain) btnLockedAgain.addEventListener('click', start);
   $('btn-prev').addEventListener('click', goPrev);
   $('btn-share').addEventListener('click', openShare);
   $('btn-close-modal').addEventListener('click', closeShare);
@@ -457,8 +486,13 @@
   /* 预览入口：index.html#result=战队id 直接看结果页，#share=战队id 看分享图，#q=题号 看某道题 */
   var m = location.hash.match(/^#(result|q|share)=([a-z0-9]+)$/i);
   if (m && (m[1] === 'result' || m[1] === 'share') && T.TEAMS.some(function (t) { return t.id === m[2].toLowerCase(); })) {
-    showResult(S.scoreQuiz(S.answersFor(m[2].toLowerCase())));
-    if (m[1] === 'share') openShare();
+    // 一次性模式下这个入口同样受限制，免得用地址直接绕过去
+    if (ONCE && hasDone()) {
+      showLocked();
+    } else {
+      showResult(S.scoreQuiz(S.answersFor(m[2].toLowerCase())));
+      if (m[1] === 'share') openShare();
+    }
   } else if (m && m[1] === 'q') {
     var n = parseInt(m[2], 10);
     if (n >= 1 && n <= TOTAL) {

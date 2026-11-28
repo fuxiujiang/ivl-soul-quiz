@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="format-detection" content="telephone=no">
+  <title>测测你的灵魂最适合粉哪支IVL战队 · 每人一次</title>
+  <meta name="description" content="25道题，3分钟，测测你的灵魂最适合粉哪支IVL战队。每人只有一次揭晓结果的机会。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="once">
+  <div class="decor" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+  <!-- 结果页的整页底色，按战队换色 -->
+  <div class="tint" id="theme-tint" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <!-- 首页 -->
+    <section class="screen is-active" id="screen-home">
+      <div class="home">
+        <p class="eyebrow">Identity V &middot; IVL 灵魂测试</p>
+        <h1 class="home-title">测测你的灵魂<br>最适合粉<em>哪支IVL战队</em></h1>
+        <p class="home-sub">25道题，3分钟。每人只有一次揭晓结果的机会，想好了再开始。</p>
+        <ul class="home-tags">
+          <li>10支战队</li>
+          <li>1支隐藏战队</li>
+          <li>仅此一次</li>
+        </ul>
+        <button class="btn btn-primary btn-lg" id="btn-start" type="button">开始测试</button>
+        <p class="home-hint">结果只有一次，手滑就没了</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <header class="quiz-top">
+        <button class="icon-btn" id="btn-prev" type="button" aria-label="上一题">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <span class="quiz-cat" id="q-cat">看比赛日常</span>
+        <span class="quiz-count"><b id="q-now">1</b> / 25</span>
+      </header>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="stage" id="stage"></div>
+      <p class="quiz-tip">选最像你的那个，别想太久</p>
+    </section>
+
+    <!-- 分析中 -->
+    <section class="screen" id="screen-loading">
+      <div class="loading">
+        <div class="loader" aria-hidden="true"></div>
+        <p class="loading-text" id="loading-text">正在翻你的灵魂底牌</p>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result">
+      <div class="result-card" id="result-card"></div>
+      <div class="result-details" id="result-details"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-restart" type="button">重新测试</button>
+        <button class="btn btn-ghost" id="btn-share" type="button">生成分享图</button>
+      </div>
+      <p class="result-tip">截图发抖音小红书朋友圈，看看姐妹们都是哪支战队</p>
+    </section>
+
+    <!-- 结果已用完：之后只能答题，不出结果 -->
+    <section class="screen" id="screen-locked">
+      <div class="home">
+        <p class="eyebrow">Identity V &middot; IVL 灵魂测试</p>
+        <h1 class="home-title">结果<br>你已经看过了</h1>
+        <p class="home-sub">这台设备上的那一次已经用掉了。题目可以随便再刷，结果恕不重复。</p>
+        <ul class="home-tags">
+          <li>一次机会</li>
+          <li>已揭晓</li>
+        </ul>
+        <button class="btn btn-ghost" id="btn-locked-again" type="button">再答一遍</button>
+        <p class="home-hint">换个设备或清掉浏览器数据才能重新抽一次</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 分享图弹层 -->
+  <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-label="分享图">
+    <div class="modal-body">
+      <img id="share-img" alt="测试结果分享图">
+      <p class="modal-tip">长按图片保存，或者直接截图</p>
+      <button class="btn btn-ghost" id="btn-close-modal" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
